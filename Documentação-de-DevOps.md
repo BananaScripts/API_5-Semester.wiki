@@ -121,6 +121,30 @@ Pode ocorrer quando vier das Branchs de Tasks, jamais da Branch Main. Deve ocorr
 
 <br/>
 
+## Padrões de Commits, Branchs e Pull Requests
+
+### Branchs
+
+O próprio Jira já pode criar branchs baseadas nas tasks.
+
+Em suma, o padrão é: 
+
+* SCRUM-"Número-da-Task"-"Nome-da-Task"
+
+### Pull Requests
+
+Não há padrão, então seguimos naturalmente o padrão do github
+
+### Commits
+
+Não é necessário estar em todos os commits, mas há dois padrões definidos:
+
+* 1. Os commits devem começar com: SCRUM-"Número-da-Task"-"Commit"
+
+* 2. Os commits devem possuir (após o numero da task) as tags: Add, Fix, Upd. 
+
+<br/>
+
 # Organização dos Issues
 
 ## Jira
