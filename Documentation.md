@@ -41,12 +41,17 @@
 ### Backend
 
 * Python
-* Java (?)
+* Java
 * AWS
 
 ### Banco de Dados
 
 * Mysql (?)
+
+
+### IAs
+
+* LLM (?)
 
 ### Organização
 
@@ -57,8 +62,11 @@
 
 ##  Principais Necessidades do Sistema
 
-*
-*
+* Aplicativo Móvel
+* Sistema de Permissões
+* Chat Inteligente
+* Dashboards administrativos
+* Plataforma de criação e gerenciamento de agentes de IA
 
 <br/>
 
