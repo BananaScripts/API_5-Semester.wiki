@@ -20,15 +20,15 @@ Além disso, o sistema requer de outras funcionalidades auxiliares, como os hist
 
 | **ID** | **Requisitos Funcionais**                                                           | **Prioridade** |
 |--------|-------------------------------------------------------------------------------------|----------------|
-| RF_1 | Permitir o cadastro de agentes de IA com conteúdos personalizados (ex.: um agente para responder dúvidas sobre um sistema de RH, outro para um ERP, etc.) | Média |
-| RF_2 | Implementar um sistema de chat, onde os usuários possam interagir com os agentes para esclarecer dúvidas | Alta |
-| RF_3 | Criar um sistema de permissões, onde o administrador possa definir quais agentes cada usuário pode acessar | Alta |
-| RF_4 | Armazenar o histórico de interações entre usuários e agentes em um banco de dados na nuvem | Baixa |
-| RF_5 | Desenvolver um dashboard administrativo para gerenciar os agentes, permissões e visualizar estatísticas de uso | Média |
+| RF_1 | Permitir o cadastro de agentes de IA com conteúdos personalizados (ex.: um agente para responder dúvidas sobre um sistema de RH, outro para um ERP, etc.) | 2 |
+| RF_2 | Implementar um sistema de chat, onde os usuários possam interagir com os agentes para esclarecer dúvidas | 1 |
+| RF_3 | Criar um sistema de permissões, onde o administrador possa definir quais agentes cada usuário pode acessar | 1 |
+| RF_4 | Armazenar o histórico de interações entre usuários e agentes em um banco de dados na nuvem | 3 |
+| RF_5 | Desenvolver um dashboard administrativo para gerenciar os agentes, permissões e visualizar estatísticas de uso | 3 |
 
 ### Requisitos Não Funcionais
 
-| **ID** | **Requisitos Não Funcionais**                                          |
+| **ID** | **Requisitos Não Funcionais**                                         |
 |--------|-----------------------------------------------------------------------|
 | RNF_1 | Utilizar ReactNative ou Flutter para o desenvolvimento do aplicativo móvel. |
 | RNF_2 | Implementar a persistência de dados em um banco de dados compatível (MySQL, MongoDB, Oracle, etc.). |
@@ -39,42 +39,55 @@ Além disso, o sistema requer de outras funcionalidades auxiliares, como os hist
 
 ### 1.4 Product Backlog
 
-| **ID** | **Requisitos** | **Item**                                                                                               | **Prioridade** |
+| **ID** | **Requsitos** | **Item**                                                                                               | **Prioridade** |
 |---------------|--------|--------------------------------------------------------------------------------------------------------|----------------|
-| BCK_1 | RNF_1, RNF_5, RNF_6 | Estrutura do Aplicativo Móvel | Alta |
-| BCK_2 | RNF_2 | Implementação do Aplicativo e seus Serviços em Nuvem | Alta |
-| BCK_3 | RNF_4 | Definição e Aplicação dos Padrões de DevOps Definidos | Alta | 
-| BCK_4 | RF_2 | Sistema de Chat Inteligente entre um Usuário e um Agente de IA | Alta |
-| BCK_5 | RF_5 | Sistema de Gerenciamento de Usuários  | Alta |
-| BCK_6 | RF_5 | Sistema de Login e Autenticação | Alta |
-| BCK_7 | RF_5 | Sistema de Gerenciamento de Agentes de IA | Média |
-| BCK_8 | RF_1, RNF_3 | Sistema de Configuração e Criação de Agentes de IA | Média |
-| BCK_9 | RF_3 | Sistema de Permissão de Usuários e Agentes de IA | Média |
-| BCK_10 | RF_4 | Sistema de Histórico dos Chats | Baixa |
-| BCK_11 | RF_5 | SIstema de Dashboards dos Chats | Baixa |
+| BCK_1 | RNF_1, RNF_5, RNF_6 | Estrutura do Aplicativo Móvel. | 1 |
+| BCK_2 | RNF_2 | Implementação do Aplicativo e seus Serviços em Nuvem ( Cloud Service). | 1 |
+| BCK_3 | RNF_4 | Definição e Aplicação dos Padrões de DevOps Definidos. | 1 | 
+| BCK_4 | RF_2 | Sistema de Chat entre um Usuário e um Agente de IA ( WebSocket Gateway). | 1 |
+| BCK_5 | RF_5 | Sistema de Gerenciamento de Usuários ( Agent Management Service). | 1 |
+| BCK_6 | RF_5 | Sistema de Login e Autenticação ( Auth Service). | 1 |
+| BCK_7 | RF_5 | Sistema de Gerenciamento de Agentes de IAs ( Agent Management Service). | 2 |
+| BCK_8 | RF_1, RNF_3 | Sistema de Configuração e criação de Agentes de IA ( AI Processing Service). | 2 |
+| BCK_9 | RF_3 | Sistema de Permissão de Usuários e Agentes de IA ( Agent Management Service ). | 2 |
+| BCK_10 | RF_4 | Sistema de Histórico dos Chats (Redis) | 3 |
+| BCK_11 | RF_5 | Sistema de Dashboards dos Chats (Dashboards Administrativos) | 3 |
 
 
 ## 2. Arquitetura do Sistema
 
+<img src="https://github.com/BananaScripts/API_5-Semester/blob/main/Docs/Kickoff/Arquitetura-do-Sistema.png" width="1000"/>
 
+ ### 2.1 Diagrama de Sequencia
 
- ### 2.1 Componentes Principais
+<img src="https://github.com/BananaScripts/API_5-Semester/blob/main/Docs/Kickoff/Diagrama-de-Sequencia.png" width="1000"/>
+
+ ### 2.2 Componentes Principais
 
  **Backend**
 
+Websockets Gateway ( Sistema de Chat ) - Sistema que permkte a comunicação entre um usuário e um Agente, salvando os dados das conversas anteiores e permitindo a comunicação entre os demais serviços
 
+Agent Management Service ( Sistema de Gerenciamento ) - Sistema que gerencia usuários, Agentes e permissões. Com ele, gerenciamos o sistema como um todo e geramos os dashboards aos administradores.
+
+AI Procesing Service ( Serviço de Processamento de IA ) - Sistema que as IAs são usados, onde as IAs/ Agentes serão operados.
 
  **Frontend**
 
+Interface do Chat e Conexão com o Backend
+
+Interface do Administrador, gerando os Dashboards e permitindo o gerenciamento do sistema
+
+Interface de Login e Autenticação de permissões
 
 
-### 2.2 Tecnologias Utilizadas
+### 2.3 Tecnologias Utilizadas
 
-- Backend: Java, IAs, LLM
-- Frontend: Html5, Css3, React-Native, Typescript, Flutter, Java
-- Banco de Dados: MySQL (Relacional) e MongoDB (Raw)
+- Backend: C#, Python, IAs, LLM
+- Frontend: Html5, Css3, React-Native, Typescript
+- Banco de Dados: MySQL (Relacional, MongoDB (Raw) e Redis (Cache e Cluster)
 - Deploy: AWS
-- Organização: Git, Github, Jira
+- Organização: Git, Github, Jira, Zube
 
 ## 3. Funcionalidades
 
@@ -100,9 +113,9 @@ O sistema oferece diferentes funcionalidades dependendo do tipo de usuário:
 ### 4.1 Usuários Públicos
 
 - Acesso aos Agentes de IA básicos
-- Capacidade de se cadastrar no sistema (Mantendo privilégios públicos)
+- Capacidade de fazer Login
 
-### 4.2 Usuários Funcionários 
+### 4.2 Usuários Cadastrados
 
 - Acesso aos Agentes de IA que possuem os mesmos privilégios
 
@@ -121,7 +134,7 @@ O sistema oferece diferentes funcionalidades dependendo do tipo de usuário:
 2. Acesse o menu de "Administração"
 3. Acesse as interfaces que deseja por meio dos dashboards dos usuários e dos agentes
 
- Para utilizar o sistema como Usuário Funcionário, siga estes passos:
+ Para utilizar o sistema como Usuário Cadastrado, siga estes passos:
 </br>
 
 1. Faça login com sua conta de funcionário
@@ -133,8 +146,3 @@ O sistema oferece diferentes funcionalidades dependendo do tipo de usuário:
 1. Crie e/ou faça login em sua conta
 
 
-## 5. Glossário
-
-- Backend: Parte do sistema que processa dados, gerencia a lógica de negócios e se comunica com o banco de dados. No nosso sistema, é responsável por receber, processar e armazenar os dados das estações meteorológicas.
-- Frontend: Interface do usuário com a qual os usuários interagem diretamente. Em nosso sistema, inclui os dashboards, formulários e páginas educacionais que os usuários veem e utilizam no navegador.
-- Banco de Dados: Sistema de armazenamento estruturado de dados. No nosso caso, usamos MySQL e MongoDB para armazenar informações sobre estações, medições, usuários e configurações do sistema.
