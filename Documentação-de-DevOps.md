@@ -24,7 +24,14 @@
 
 <br/>
 
-## Arquitetura do Sistema
+<h4>Diagrama de Sequencia</h4>
+
+<img src="https://github.com/BananaScripts/API_5-Semester/blob/main/Docs/Kickoff/Diagrama-de-Sequencia.png" width="1000"/>
+
+<br>
+<h4>Arquitetura do Projeto</h4>
+
+<img src="https://github.com/BananaScripts/API_5-Semester/blob/main/Docs/Kickoff/Arquitetura-do-Sistema.png" width="1000"/>
 
 <br/>
 
@@ -41,23 +48,21 @@
 ### Backend
 
 * Python
-* Java
+* C#
 * AWS
 
 ### Banco de Dados
 
-* Mysql (?)
-
-
-### IAs
-
-* LLM (?)
+* Mysql 
+* Redis
+* MongoDB
 
 ### Organização
 
 * Github
 * Git
 * Jira
+* Zube
 
 
 ##  Principais Necessidades do Sistema
@@ -152,6 +157,8 @@ Não é necessário estar em todos os commits, mas há dois padrões definidos:
 O Controle das Tasks será feito pelo Jira.
 
 Por meio dele, a criação de branchs é feita pelo próprio Jira, mantendo o controle e a rastreabilidade das tasks.
+
+Observação: Caso o Jira pare de funcionar após os 14 dias inicias, temos um backup no ZUBE
 
 
 
