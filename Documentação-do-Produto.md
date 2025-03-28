@@ -110,14 +110,15 @@ Interface de Login e Autenticação de permissões
 
 O sistema oferece diferentes funcionalidades dependendo do tipo de usuário:
 
-### 4.1 Usuários Públicos
+### 4.1 Usuários Comuns
 
-- Acesso aos Agentes de IA básicos
-- Capacidade de fazer Login
+- Acesso aos Agentes de IA com seu nivel de permissão
+- Capacidade de fazer Login ou se desconectar
 
-### 4.2 Usuários Cadastrados
+### 4.2 Usuários Curadores
 
-- Acesso aos Agentes de IA que possuem os mesmos privilégios
+- Gerenciar agentes de IA e seus privilégios (CRUD)
+- Criação e controle dos agentes de IA com conteúdos personalizados
 
 ### 4.3 Administradores
 
@@ -134,15 +135,20 @@ O sistema oferece diferentes funcionalidades dependendo do tipo de usuário:
 2. Acesse o menu de "Administração"
 3. Acesse as interfaces que deseja por meio dos dashboards dos usuários e dos agentes
 
+
+Para utilizar o sistema como Curador, siga estes passos:
+</br>
+
+1. Faça login com sua conta de curador
+2. Acesse o menu de "Curadoria"
+3. Acesse as interfaces que deseja por meio dos dashboards dos agentes
+
+
  Para utilizar o sistema como Usuário Cadastrado, siga estes passos:
 </br>
 
-1. Faça login com sua conta de funcionário
+1. Faça login com sua conta
 2. Acesse os novos chats permitidos na sua conta
 
-</br>
-
-**OPCIONAL**
-1. Crie e/ou faça login em sua conta
 
 
