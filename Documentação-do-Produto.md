@@ -42,7 +42,7 @@ Além disso, o sistema requer de outras funcionalidades auxiliares, como os hist
 | **ID** | **Requsitos** | **Item**                                                                                               | **Prioridade** |
 |---------------|--------|--------------------------------------------------------------------------------------------------------|----------------|
 | BCK_1 | RNF_1, RNF_5, RNF_6 | Estrutura do Aplicativo Móvel. | 1 |
-| BCK_2 | RNF_2 | Implementação do Aplicativo e seus Serviços em Nuvem ( Cloud Service). | 1 |
+| BCK_2 | RNF_2 | Implementação do Aplicativo e seus Serviços em Nuvem ( Cloud Service). | 3 |
 | BCK_3 | RNF_4 | Definição e Aplicação dos Padrões de DevOps Definidos. | 1 | 
 | BCK_4 | RF_2 | Sistema de Chat entre um Usuário e um Agente de IA ( WebSocket Gateway). | 1 |
 | BCK_5 | RF_5 | Sistema de Gerenciamento de Usuários ( Agent Management Service). | 1 |
@@ -85,9 +85,9 @@ Interface de Login e Autenticação de permissões
 
 - Backend: C#, Python, IAs, LLM
 - Frontend: Html5, Css3, React-Native, Typescript
-- Banco de Dados: MySQL (Relacional, MongoDB (Raw) e Redis (Cache e Cluster)
+- Banco de Dados: MySQL (Relacional), MongoDB (Raw) e Redis (Cache e Cluster)
 - Deploy: AWS
-- Organização: Git, Github, Jira, Zube
+- Organização: Git, Github, Jira
 
 ## 3. Funcionalidades
 
